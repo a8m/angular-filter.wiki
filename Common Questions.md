@@ -1,5 +1,6 @@
 - [How to use orderBy with groupBy ?](#order-groupby-result)
 - [How to filter (key, value) with ng-repeat ?](#withfilter)
+- [How can I inject specific filter to controller / service ?](#inject-filters)
 
 ##order groupBy result<br/>
 **Question:** how to use orderBy with groupBy ?<br/>
@@ -74,4 +75,21 @@ angular.module('app', ['angular.filter'])
   <p ng-repeat="item in nestedItems | toArray: true | pick: 'secId || details.secId'">
     {{ item.$key }}, {{ item }}
   </p> 
+```
+##Inject filters<br/>
+**Usage:** `<name>Filter`<br/>
+**Example:** `maxFilter` `uniqFilter`<br/>
+
+```js
+angular.module('app', ['angular.filter'])
+  .controller('MainCtrl', function($scope, maxFilter) {
+    $scope.list = [1,23,100,64,-79];
+    $scope.max = maxFilter($scope.list);
+    //...
+  })
+  //or
+  .factory('SomeFactory', function($filter) {
+    var maxFilter = $filter('max');
+    //...
+  });
 ```

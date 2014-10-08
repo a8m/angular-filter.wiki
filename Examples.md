@@ -1,5 +1,5 @@
-- [How to use orderBy with groupBy ?](order-groupby-result)
-- [How to filter (key, value) with ng-repeat ?](withfilter)
+- [How to use orderBy with groupBy ?](#order-groupby-result)
+- [How to filter (key, value) with ng-repeat ?](#withfilter)
 
 ##order groupBy result<br/>
 **Question:** how to use orderBy with groupBy ?<br/>

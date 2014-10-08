@@ -1,6 +1,7 @@
 - [How to use orderBy with groupBy ?](#order-groupby-result)
 - [How to filter (key, value) with ng-repeat ?](#withfilter)
 - [How can I inject specific filter to controller / service ?](#inject-filters)
+- [How can I extend or override existing filters ?](#extends-filters)
 
 ##order groupBy result<br/>
 **Question:** how to use orderBy with groupBy ?<br/>
@@ -92,4 +93,57 @@ angular.module('app', ['angular.filter'])
     var maxFilter = $filter('max');
     //...
   });
+```
+##Extends filters<br/>
+You can extends existing filter by using the decorator, see quick example: <br/>
+```js
+angular.module('app', ['angular.filter'])
+  .controller('MainCtrl', function($scope) {
+    $scope.players = [
+      {name: 'Gene', team: 'alpha'},
+      {name: 'George', team: 'alpha'},
+      {name: 'Steve', team: 'gamma'},
+      {name: 'Paula', team: 'alpha'},
+      {name: 'Scruath', team: 'gamma'},
+      {name: 'Ariel', team: 'beta'},
+      {name: 'Mani', team: 'gamma'},
+      {name: 'Dan', team: 'beta'},
+      {name: 'Jhon', team: 'gamma'}
+    ];
+  })
+  .config(['$provide', function($provide) {
+  $provide.decorator('countByFilter', ['$delegate', function($delegate) {
+    //get the source filter function
+    var srcFilter = $delegate;
+
+    var extendsFilter = function() {
+      //srcFilter result
+      var srcResult = srcFilter.apply(this, arguments);
+      //if there is another arguments, we actually want to return the output
+      return !arguments[2] ? srcResult : sortByVal(srcResult);
+    };
+    
+    //get an object and return it sorted
+    function sortByVal(obj) {
+      var result = {};
+      Object.keys(obj)
+        .sort(function(b,c) {
+                return obj[b] > obj[c] ? 1 : -1;
+        })
+        .forEach(function(key) {
+          result[key] = obj[key];
+        });
+      return result;
+    }
+    //we return the extends filter function
+    return extendsFilter;
+  }]);
+}]);
+```
+```html
+<body ng-app="app" ng-controller="MainCtrl">
+  <p>{{ players | countBy: 'team' }}</p>
+  <b>Sorted list:</b>
+  <p>{{ players | countBy: 'team': true }}</p>
+</body>
 ```

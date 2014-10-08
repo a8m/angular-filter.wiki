@@ -1,3 +1,46 @@
+- [How to use orderBy with groupBy ?](order-groupby-result)
+- [How to filter (key, value) with ng-repeat ?](withfilter)
+
+##order groupBy result<br/>
+**Question:** how to use orderBy with groupBy ?<br/>
+**See:** [issue #26](https://github.com/a8m/angular-filter/issues/26)<br/>
+```js
+$scope.groups = [
+    { category: 'alpha', id: 2 },
+    { category: 'beta',  id: 3 }, 
+    { category: 'gamma', id: 0 },
+    { category: 'alpha', id: 4 },
+    { category: 'beta',  id: 5 }, 
+    { category: 'gamma', id: 1 }
+   ];
+  // retrieves the min 'id' of a collection, used for the group ordering.
+  //you can use lodash instead. e.g: _.min(arr, 'id') 
+  $scope.min = function(arr) {
+    return $filter('min')
+      ($filter('map')(arr, 'id'));
+  }
+```
+```html
+ <ul ng-repeat="group in groups | groupBy:'category' | toArray:true | orderBy:min">
+    <!-- print the group name -->
+    <li>{{ group.$key }}</li>
+    <!-- iterate over the group members and order each group by id -->
+    <li ng-repeat="item in group | orderBy:'id'">
+      {{ item }}
+    </li>
+</ul>
+<!--RESULT:
+- gamma
+  - {"category":"gamma","id":0}
+  - {"category":"gamma","id":1}
+- alpha
+  - {"category":"alpha","id":2}
+  - {"category":"alpha","id":4}
+- beta
+  - {"category":"beta","id":3}
+  - {"category":"beta","id":5}
+```
+
 ##withFilter<br/>
 **Question:** how to filter (key, value) with ng-repeat ?<br/>
 **See:** [issue #29](https://github.com/a8m/angular-filter/issues/29) or [stackoverflow question](http://stackoverflow.com/questions/14788652/how-to-filter-key-value-with-ng-repeat-in-angularjs)<br/>

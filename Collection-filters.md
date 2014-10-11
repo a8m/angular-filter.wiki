@@ -1,4 +1,36 @@
-#Collection
+# Table Of Contents
+
+- [Collection](#collection)
+  - [after](#after)
+  - [afterWhere](#afterwhere)
+  - [before](#before)
+  - [beforeWhere](#beforewhere)
+  - [concat](#concat)
+  - [contains](#contains)
+  - [countBy](#countby)
+  - [every](#every)
+  - [filterBy](#filterby)
+  - [first](#first)
+  - [flatten](#flatten)
+  - [fuzzy](#fuzzy)
+  - [fuzzyBy](#fuzzyby)
+  - [groupBy](#groupby)
+  - [isEmpty](#isempty)
+  - [last](#last)
+  - [map](#map)
+  - [omit](#omit)
+  - [pick](#pick)
+  - [pluck](#pluck)
+  - [reverse](#reverse-collection)
+  - [remove](#remove)
+  - [removeWith](#remove-with)
+  - [searchField](#searchfield)
+  - [some](#contains)
+  - [toArray](#toarray)
+  - [unique](#unique)
+  - [where](#where)
+  - [xor](#xor)
+
 
 ###concat
 

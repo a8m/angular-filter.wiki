@@ -3,7 +3,7 @@
 - [How can I inject specific filter to controller / service ?](#inject-filters)
 - [How can I extend or override existing filters ?](#extends-filters)
 
-##order groupBy result<br/>
+## order groupBy result<br/>
 **Question:** how to use orderBy with groupBy ?<br/>
 **See:** [issue #26](https://github.com/a8m/angular-filter/issues/26)<br/>
 ```js
@@ -43,7 +43,7 @@ $scope.groups = [
   - {"category":"beta","id":5}
 ```
 
-##withFilter<br/>
+## withFilter<br/>
 **Question:** how to filter (key, value) with ng-repeat ?<br/>
 **See:** [issue #29](https://github.com/a8m/angular-filter/issues/29) or [stackoverflow question](http://stackoverflow.com/questions/14788652/how-to-filter-key-value-with-ng-repeat-in-angularjs)<br/>
 ```js
@@ -77,7 +77,7 @@ angular.module('app', ['angular.filter'])
     {{ item.$key }}, {{ item }}
   </p> 
 ```
-##Inject filters<br/>
+## Inject filters<br/>
 **Usage:** `<name>Filter`<br/>
 **Example:** `maxFilter` `uniqFilter`<br/>
 
@@ -94,7 +94,7 @@ angular.module('app', ['angular.filter'])
     //...
   });
 ```
-##Extends filters<br/>
+## Extends filters<br/>
 You can extends existing filter by using the decorator, see quick example: <br/>
 ```js
 angular.module('app', ['angular.filter'])
